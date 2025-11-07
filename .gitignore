@@ -10,7 +10,7 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Data files (exclude for students)
-data/
+#data/
 
 # Model files
 *.pkl
