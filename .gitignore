@@ -27,3 +27,7 @@ __pycache__/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Tests proof
+test_proof.json
+test_results.json

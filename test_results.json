@@ -1,48 +1,30 @@
 {
   "execution_metadata": {
-    "timestamp": "2025-11-07T10:45:29.760374",
-    "execution_time_seconds": 2.39,
+    "timestamp": "2025-11-14T00:16:18.138689",
+    "execution_time_seconds": 1.88,
     "runner_version": "Enhanced Test Runner v2.0",
     "environment": {
-      "python_version": "3.12.11 (main, Sep 18 2025, 19:47:19) [Clang 20.1.4 ]",
-      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
-      "working_directory": "/home/asoro/ml_pipeline_with_air_quality/ml_pipeline"
+      "python_version": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:16:10) [GCC 11.2.0]",
+      "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "working_directory": "/home/prospy/data-science-toolkit/ml_pipeline"
     }
   },
   "test_summary": {
-    "total_tests": 4,
-    "passed_tests": 0,
-    "failed_tests": 4,
-    "success_rate": 0.0,
+    "total_tests": 1,
+    "passed_tests": 1,
+    "failed_tests": 0,
+    "success_rate": 100.0,
     "test_modules": [
-      "evaluator",
-      "data_processor",
-      "feature_engineer",
-      "model_trainer"
+      "feature_engineer"
     ]
   },
   "detailed_results": {
-    "evaluator": false,
-    "data_processor": false,
-    "feature_engineer": false,
-    "model_trainer": false
+    "feature_engineer": true
   },
   "module_breakdown": {
-    "evaluator": {
-      "passed": false,
-      "status": "FAIL"
-    },
-    "data_processor": {
-      "passed": false,
-      "status": "FAIL"
-    },
     "feature_engineer": {
-      "passed": false,
-      "status": "FAIL"
-    },
-    "model_trainer": {
-      "passed": false,
-      "status": "FAIL"
+      "passed": true,
+      "status": "PASS"
     }
   }
 }
