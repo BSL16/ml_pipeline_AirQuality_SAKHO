@@ -40,6 +40,12 @@ class DataProcessor:
         logger.substep("Loading Data")
         
         # TODO Load training and test data using DATA_PATH and file names defined in config
+        train_path = DATA_PATH / TRAIN_FILE
+        test_path = DATA_PATH / TEST_FILE
+        
+        self.train_data = pd.read_csv(train_path)
+        self.test_data = pd.read_csv(test_path)
+        
         
         
         # Logging
@@ -69,8 +75,12 @@ class DataProcessor:
         logger.info("Forward-Backward Fill")
         
         # TODO Sort by group and date to ensure proper temporal order
+        df = df.sort_values(by=[group_col, date_col])
+        
 
         # TODO Apply forward fill then backward fill for each col within each group
+        for col in cols:
+            df[col] = df.groupby(group_col)[col].transform(lambda x: x.ffill().bfill())
 
         return df
     
@@ -92,19 +102,39 @@ class DataProcessor:
         logger.substep("Handling Missing Values")
         
         # TODO Check initial missing values
+        initial_missing_train = train_df.isnull().sum().sum()
+        initial_missing_test = test_df.isnull().sum().sum()
         
         # Logging
         with logger.indent():
             logger.info(f"Initial missing values - Train: {initial_missing_train}, Test: {initial_missing_test}")
         
         # TODO Make copies to avoid modifying originals
+        train= train_df.copy()
+        test = test_df.copy()
         
         # TODO Process both datasets city by city
+        for city in train[CITY_COL].unique():
             # Process training data for this city
-
+            train_city = train[train[CITY_COL] == city].copy()
+            train_cols_missing = train_city.columns[train_city.isnull().any()]
+            if len(train_cols_missing) > 0:
+                train_city = self.forward_back_fill(train_city, train_cols_missing, 
+                                            group_col=CITY_COL, date_col=DATE_COL)
+                train_df.update(train_city)
+            
             # Process test data for this city
+            test_city = test[test[CITY_COL] == city].copy()
+            test_cols_missing = test_city.columns[test_city.isnull().any()]
+            if len(test_cols_missing) > 0:
+                test_city = self.forward_back_fill(test_city, test_cols_missing, 
+                                            group_col=CITY_COL, date_col=DATE_COL)
+                test_df.update(test_city)        
+                
         
         # TODO Check remaining missing values
+        final_missing_train= train.isnull().sum().sum()
+        final_missing_test = test.isnull().sum().sum()
         
         # Logging
         with logger.indent():
@@ -134,6 +164,9 @@ class DataProcessor:
         logger = get_logger()
         logger.substep("Dropping High Missing Columns")
         
+        threshold = MISSING_THRESHOLD
+        drop_cols = train_df.columns[train_df.isnull().mean() > threshold]
+        
         # TODO Find columns to drop based on training data
 
         if len(drop_cols) > 0:
@@ -145,9 +178,14 @@ class DataProcessor:
                     logger.info(f"  - {col}: {missing_pct:.1f}% missing")
 
             # TODO Drop from both datasets
+            train = train_df.drop(columns=drop_cols).copy()
+            test = test_df.drop(columns=drop_cols, errors='ignore').copy()
+            
             
         else:
             # TODO Copy original data if no columns to drop in order to maintain consistency with drop logic
+            train = train_df.copy()
+            test = test_df.copy()
 
             # Logging
             logger.success("No columns exceed missing data threshold")
@@ -179,8 +217,12 @@ class DataProcessor:
             raise ValueError(f"City column '{CITY_COL}' not found in data")
         
         # TODO Copy the DataFrame to avoid modifying the original
+        df_with_folds = df.copy()
+        df_with_folds["folds"] = -1  # Valeur par défaut
+        
         
         # TODO Create city-based folds using GroupKFold and N_SPLITS configured in utils/config.py
+        gkf = GroupKFold(n_splits= N_SPLITS)
 
         # The 'groups' parameter tells GroupKFold which samples belong to the same group defined in CITY_COL
         for fold, (train_idx, val_idx) in enumerate(gkf.split(df_with_folds, groups=df_with_folds[CITY_COL]), 1):
