@@ -52,10 +52,18 @@ class FeatureEngineer:
         logger.substep("Extracting Temporal Features")
         
         # TODO Copy the DataFrame into df_features to avoid modifying the original
-        
-        # TODO Ensure the date column is datetime type for proper extraction
+        df_features = df.copy()
 
+        # TODO Ensure the date column is datetime type for proper extraction
+        df[DATE_COL] = pd.to_datetime(df[DATE_COL])
+        
         # TODO Extract basic temporal components that affect air quality
+        df_features['year'] = df[DATE_COL].dt.year           # Long-term trends
+        df_features['month'] = df[DATE_COL].dt.month         # Seasonal patterns (heating season, etc.)
+        df_features['day'] = df[DATE_COL].dt.day             # Monthly patterns
+        df_features['quarter'] = df[DATE_COL].dt.quarter     # Quarterly business cycles
+        df_features['week'] = df[DATE_COL].dt.isocalendar().week.astype("int64")  # Weekly patterns
+        df_features['dayofweek'] = df[DATE_COL].dt.dayofweek # 0=Monday, 6=Sunday (weekday vs weekend)
         
         # Logging
         logger.success("Temporal features extracted")
@@ -80,10 +88,11 @@ class FeatureEngineer:
         logger.substep("Extracting Geographic Features")
         
         # TODO Copy the DataFrame into df_features to avoid modifying the original
+        df_features = df.copy()
         
         # TODO Create a unique location identifier by combining coordinates
         # This allows the model to learn location-specific patterns
-        
+        df_features['location'] = df[LATITUDE_COL].astype('str') + '_' + df[LONGITUDE_COL].astype('str')
         # Logging
         n_locations = df_features['location'].nunique()
         logger.success(f"Created location identifiers for {n_locations} unique locations")
@@ -111,16 +120,25 @@ class FeatureEngineer:
         
         # TODO Combine datasets to ensure consistent encoding across train/test
         # This prevents issues where test set has categories not seen in training
+        combined_data = pd.concat([train_df, test_df], ignore_index=True)
 
         # TODO Initialize label encoder for consistent categorical-to-numerical conversion
+        le = LabelEncoder()
 
         # TODO Identify categorical columns that need encoding
         # These are high-cardinality categories (many unique values)
+        if categorical_columns == None:
+            categorical_cols = ['location', 'date']
+        else:
+            categorical_cols = categorical_columns
 
         # TODO Apply label encoding: convert each unique category to a unique integer
-
+        for col in categorical_cols:
+            if col in combined_data.columns:
+                combined_data[col] = le.fit_transform(combined_data[col])
         # TODO Split back into separate train and test datasets
-        
+        train_encoded = combined_data[combined_data['id'].isin(train_df['id'])]
+        test_encoded = combined_data[combined_data['id'].isin(test_df['id'])]
         # Logging
         logger.success("Categorical encoding completed")
 
@@ -142,11 +160,18 @@ class FeatureEngineer:
         logger.substep("Feature Selection - SelectKBest")
         
         # TODO Initialize and fit the selector
-
+        selector_kbest = SelectKBest(score_func=f_regression, k=k)
+        X_kbest = selector_kbest.fit_transform(X, y)
         # TODO Get selected feature names and their scores
-
+        feature_columns = X.columns
+        selected_features_kbest = np.array(feature_columns)[selector_kbest.get_support()]
+        feature_scores = selector_kbest.scores_
         # TODO Create a summary DataFrame for selected features only
-
+        selected_df = pd.DataFrame({
+            'Feature': feature_columns,
+            'Score': feature_scores,
+            'Selected': selector_kbest.get_support()
+        }).sort_values('Score', ascending=False)
         # Logging
         logger.info(f"Top {k} features selected by SelectKBest:", LogLevel.NORMAL)
         if logger.level >= LogLevel.NORMAL:
@@ -174,11 +199,15 @@ class FeatureEngineer:
         logger.substep("Feature Selection - RFE")
         
         # TODO Initialize RFE with LinearRegression as the estimator
-
+        estimator = LinearRegression()
+        selector_rfe = RFE(estimator=estimator, n_features_to_select=rfe_features)
         # TODO Fit RFE and transform features
+        X_train_rfe = selector_rfe.fit_transform(X, y)
 
         # TODO Get selected features and their rankings
-
+        feature_columns = X.columns
+        selected_features_rfe = np.array(feature_columns)[selector_rfe.support_]
+        feature_rankings = selector_rfe.ranking_
         # Logging
         logger.info(f"Top {rfe_features} features selected by RFE:", LogLevel.NORMAL)
         if logger.level >= LogLevel.NORMAL:

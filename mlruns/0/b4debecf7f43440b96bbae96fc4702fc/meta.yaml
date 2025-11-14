@@ -1,0 +1,14 @@
+artifact_uri: file:///home/prospy/data-science-toolkit/ml_pipeline/mlruns/0/b4debecf7f43440b96bbae96fc4702fc/artifacts
+end_time: 1763113459689
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: b4debecf7f43440b96bbae96fc4702fc
+run_name: silent-bear-675
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1763113459145
+status: 3
+tags: []
+user_id: prospy

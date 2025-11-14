@@ -24,7 +24,7 @@ class TestModelTrainer:
         trainer = ModelTrainer()
         
         # Create linear model
-        model = trainer.create_model('linear')
+        model = trainer.create_model(model_type='linear')
         
         # Assertions
         assert isinstance(model, LinearRegression), "Should create LinearRegression instance"

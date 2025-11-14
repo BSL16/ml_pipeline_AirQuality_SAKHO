@@ -1,30 +1,51 @@
 {
-  "message": "{\"git_context\":{\"author_email\":\"yire.soro@imt-atlantique.net\",\"author_name\":\"yir\\u00e9 Asma SORO\",\"commit_hash\":\"bc0e50d080ebba9b9f28d350026300200ec3d20d\"},\"test_summary\":{\"execution_time\":6.63,\"passed_tests\":1,\"success_rate\":100.0,\"total_tests\":1},\"timestamp\":\"2025-11-14T09:49:01.286948\",\"version\":\"1.0\"}",
-  "message_hash": "meQtqirD90Coo0JVYvQk8bV06dZ2bqsjjxje7N1hhTU=",
+  "message": "{\"git_context\":{\"author_email\":\"mandelasourabie@gmail.com\",\"author_name\":\"Prosper-Adrien SOURABIE\",\"commit_hash\":\"c04709344725d4bb3c150c7e812e058f32dc8cbd\"},\"test_summary\":{\"execution_time\":6.07,\"passed_tests\":4,\"success_rate\":100.0,\"total_tests\":4},\"timestamp\":\"2025-11-14T10:57:25.892809\",\"version\":\"1.0\"}",
+  "message_hash": "kdKYAXrdWhKTsRtdnNj3t6l7Xc6TVqJkcA3qzI4z008=",
   "test_results": {
     "execution_metadata": {
-      "timestamp": "2025-11-14T09:49:01.276845",
-      "execution_time_seconds": 6.63,
+      "timestamp": "2025-11-14T10:57:25.890141",
+      "execution_time_seconds": 6.07,
+
       "runner_version": "Enhanced Test Runner v2.0",
       "environment": {
-        "python_version": "3.12.11 (main, Sep 18 2025, 19:47:19) [Clang 20.1.4 ]",
-        "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
-        "working_directory": "/home/asoro/ml_pipeline_with_air_quality/ml_pipeline"
+        "python_version": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:16:10) [GCC 11.2.0]",
+        "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+        "working_directory": "/home/prospy/data-science-toolkit/ml_pipeline"
       }
     },
     "test_summary": {
-      "total_tests": 1,
-      "passed_tests": 1,
+
+      "total_tests": 4,
+      "passed_tests": 4,
       "failed_tests": 0,
       "success_rate": 100.0,
       "test_modules": [
+        "evaluator",
+        "feature_engineer",
+        "model_trainer",
+
         "data_processor"
       ]
     },
     "detailed_results": {
+      "evaluator": true,
+      "feature_engineer": true,
+      "model_trainer": true,
       "data_processor": true
     },
     "module_breakdown": {
+      "evaluator": {
+        "passed": true,
+        "status": "PASS"
+      },
+      "feature_engineer": {
+        "passed": true,
+        "status": "PASS"
+      },
+      "model_trainer": {
+        "passed": true,
+        "status": "PASS"
+      },
       "data_processor": {
         "passed": true,
         "status": "PASS"
@@ -32,10 +53,11 @@
     }
   },
   "git_info": {
-    "commit_hash": "bc0e50d080ebba9b9f28d350026300200ec3d20d",
-    "author_name": "yir\u00e9 Asma SORO",
-    "author_email": "yire.soro@imt-atlantique.net"
+    "commit_hash": "c04709344725d4bb3c150c7e812e058f32dc8cbd",
+    "author_name": "Prosper-Adrien SOURABIE",
+    "author_email": "mandelasourabie@gmail.com"
   },
-  "timestamp": "2025-11-14T09:49:01.286948",
+  "timestamp": "2025-11-14T10:57:25.892809",
+
   "signature_placeholder": "INSTRUCTOR_SIGNATURE_REQUIRED"
 }

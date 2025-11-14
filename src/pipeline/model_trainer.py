@@ -41,69 +41,53 @@ class ModelTrainer:
     def create_model(self, model_type, **params):
         """
         Create a model instance of the specified type.
-        
-        Args:
-            model_type: Type of model ('linear', ...)
-            **params: Model-specific parameters
-            
-        Returns:
-            Initialized model instance
         """
+        model_type = model_type.lower()
+
         if model_type not in MODEL_TYPES:
             raise ValueError(f"Unknown model type: {model_type}. Available: {MODEL_TYPES}")
-        
-        # Create model instance based on model_type
+
         if model_type == 'linear':
             model = LinearRegression(**params)
-        # TODO Add XGBoost and LightGBM model creation (Workshop 3)
-        if model_type == 'xgboost':
+
+        elif model_type == 'xgboost':
             model = xgb.XGBRegressor(random_state=RANDOM_STATE, **params)
+
         elif model_type == 'lightgbm':
             model = lgb.LGBMRegressor(random_state=RANDOM_STATE, **params)
-        
-        else:
-            raise ValueError(f"Unknown model type: {model_type}. Available: {MODEL_TYPES}")
-        
-        return model
-    
-    def train_single_model(self, X, y, model_type='linear', **model_params):
-        """
-        Train a single model.
-        
-        Args:
-            X: Feature matrix
-            y: Target variable
-            model_type: Type of model to train
-            **model_params: Model-specific parameters
-            
-        Returns:
-            Trained model instance
-        """
-        logger = get_logger()
-        logger.substep(f"Training {model_type.title()} Model")
-        
-        # TODO Add MLflow parameter logging (Workshop 4)
-        # Create model instance
-        model = self.create_model(model_type, **model_params)
-        # Log parameters with MLflow (Workshop 4)
-        mlflow.log_params(model_params)
-        mlflow.log_param("model_type", model_type)
-        
-        # TODO Train the model
-        model.fit(X, y)
-        # TODO Store trained model
-        self.trained_models[model_type] = model
-        
-        # TODO Calculate training score
-        train_score = model.score(X, y) 
-        
-        # Logging
-        with logger.indent():
-            logger.model_info(f"Training R² score: {train_score:.4f}")
-        
-        logger.success(f"{model_type.title()} model training completed")
 
         return model
+
+    def train_single_model(self, X, y, model_type='linear', **model_params):
+        logger = get_logger()
+        logger.substep(f"Training {model_type.title()} Model")
+
+        # Chaque modèle = un run différent
+        with mlflow.start_run(run_name=f"{model_type}_model"):
+            
+            # Create model instance
+            model = self.create_model(model_type, **model_params)
+
+            # Log parameters
+            mlflow.log_params(model_params)
+            mlflow.log_param("model_type", model_type)
+
+            # Train the model
+            model.fit(X, y)
+
+            # Store trained model
+            self.trained_models[model_type] = model
+
+            # Score
+            train_score = model.score(X, y)
+            
+            with logger.indent():
+                logger.model_info(f"Training R² score: {train_score:.4f}")
+
+            logger.success(f"{model_type.title()} model training completed")
+
+            return model
+
     
     
     def predict(self, model, X):

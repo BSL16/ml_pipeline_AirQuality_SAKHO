@@ -78,70 +78,71 @@ class Evaluator:
         # TODO Set up GroupKFold cross-validation
         
         # If groups provided, use GroupKFold with N_SPLITS and RANDOM_STATE
-        if groups:
-            splitter = GroupKFold(n_splits=N_SPLITS)
-            splits = splitter.split(X, y, groups)
-            
-        # Else if no groups provided, use KFold with N_SPLITS, shuffle=True and RANDOM_STATE
-        else:
-            splitter = KFold(n_splits=N_SPLITS, shuffle=True, random_state=RANDOM_STATE)
-            splits = splitter.split(X, y)
-            
-            
-        fold_results = []
-        # TODO Perform cross-validation enumerating folds
-        for fold_idx, (train_idx, val_idx) in enumerate(splits, start=1):
-            # Split data
-            X_train = X.iloc[train_idx] if hasattr(X, "iloc") else X[train_idx]
-            X_val   = X.iloc[val_idx] if hasattr(X, "iloc") else X[val_idx]
-            y_train = y.iloc[train_idx] if hasattr(y, "iloc") else y[train_idx]
-            y_val   = y.iloc[val_idx] if hasattr(y, "iloc") else y[val_idx]        
-            # Train model
-            model.fit(X_train, y_train)
-            # Predict
-            y_pred = model.predict(X_val)
+        with mlflow.start_run(run_name="cross_validation"):
+            if groups is not None:
+                splitter = GroupKFold(n_splits=N_SPLITS)
+                splits = splitter.split(X, y, groups)
+                
+            # Else if no groups provided, use KFold with N_SPLITS, shuffle=True and RANDOM_STATE
+            else:
+                splitter = KFold(n_splits=N_SPLITS, shuffle=True, random_state=RANDOM_STATE)
+                splits = splitter.split(X, y)
+                
+                
+            fold_results = []
+            # TODO Perform cross-validation enumerating folds
+            for fold_idx, (train_idx, val_idx) in enumerate(splits, start=1):
+                # Split data
+                X_train = X.iloc[train_idx] if hasattr(X, "iloc") else X[train_idx]
+                X_val   = X.iloc[val_idx] if hasattr(X, "iloc") else X[val_idx]
+                y_train = y.iloc[train_idx] if hasattr(y, "iloc") else y[train_idx]
+                y_val   = y.iloc[val_idx] if hasattr(y, "iloc") else y[val_idx]        
+                # Train model
+                model.fit(X_train, y_train)
+                # Predict
+                y_pred = model.predict(X_val)
 
+                
+                # Calculate metrics and append to fold_results
+                rmse = root_mean_squared_error(y_true=y_val,y_pred= y_pred)
+                mae = mean_absolute_error(y_val,y_pred)
+                r2= r2_score(y_val, y_pred)
+                
+                fold_results.append({
+                "rmse": float(rmse),
+                "mae": float(mae),
+                "r2": float(r2)
+                })
+                # Logging
+                logger.substep(f"Fold {fold_idx}: RMSE={rmse:.4f}, MAE={mae:.4f}, R2={r2:.4f}")
             
-            # Calculate metrics and append to fold_results
-            rmse = root_mean_squared_error(y_true=y_val,y_pred= y_pred)
-            mae = mean_absolute_error(y_val,y_pred)
-            r2= r2_score(y_val, y_pred)
+            # Aggregate results
+            cv_results = {}
+            # Enumerate metrics and calculate mean/std across folds
+            for metric in fold_results[0].keys():
+                values = [fold[metric] for fold in fold_results]
+                cv_results[f'{metric}_mean'] = np.mean(values)
+                cv_results[f'{metric}_std'] = np.std(values)
             
-            fold_results.append({
-            "rmse": float(rmse),
-            "mae": float(mae),
-            "r2": float(r2)
-            })
+            # TODO Add MLflow cross-validation metrics logging (Workshop 4) 
+            try:      
+                # Log cross-validation results (metrics only - must be numeric)
+                for key, value in cv_results.items():
+                    mlflow.log_metric(key, value)
+                # Add additional CV metadata (metrics only - must be numeric)
+                mlflow.log_metric("n_splits", N_SPLITS)
+
+                # Log strategy as parameter (strings allowed in parameters)
+                strategy = "GroupKFold" if groups is not None else "KFold"
+                mlflow.log_param("cv_strategy", strategy)
+            except Exception:
+                logger.info("MLflow not available or failed to log. Skipping MLflow logging.", LogLevel.VERBOSE)
+                
             # Logging
-            logger.substep(f"Fold {fold_idx}: RMSE={rmse:.4f}, MAE={mae:.4f}, R2={r2:.4f}")
-        
-        # Aggregate results
-        cv_results = {}
-        # Enumerate metrics and calculate mean/std across folds
-        for metric in fold_results[0].keys():
-            values = [fold[metric] for fold in fold_results]
-            cv_results[f'{metric}_mean'] = np.mean(values)
-            cv_results[f'{metric}_std'] = np.std(values)
-        
-        # TODO Add MLflow cross-validation metrics logging (Workshop 4) 
-        try:      
-            # Log cross-validation results (metrics only - must be numeric)
-            for key, value in cv_results.items():
-                mlflow.log_metric(key, value)
-            # Add additional CV metadata (metrics only - must be numeric)
-            mlflow.log_metric("n_splits", N_SPLITS)
-
-            # Log strategy as parameter (strings allowed in parameters)
-            strategy = "GroupKFold" if groups else "KFold"
-            mlflow.log_param("cv_strategy", strategy)
-        except Exception:
-            logger.info("MLflow not available or failed to log. Skipping MLflow logging.", LogLevel.DEBUG)
+            if logger.level >= LogLevel.NORMAL:
+                print(f"  Average: RMSE={cv_results['rmse_mean']:.3f}±{cv_results['rmse_std']:.3f}")
             
-        # Logging
-        if logger.level >= LogLevel.NORMAL:
-            print(f"  Average: RMSE={cv_results['rmse_mean']:.3f}±{cv_results['rmse_std']:.3f}")
-        
-        return cv_results
+            return cv_results
     
     
     def hyperparameter_optimization_cv(self, model, param_grid, X, y, groups=None):
