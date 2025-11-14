@@ -1,7 +1,7 @@
 {
   "execution_metadata": {
-    "timestamp": "2025-11-14T00:16:18.138689",
-    "execution_time_seconds": 1.88,
+    "timestamp": "2025-11-14T10:57:25.890141",
+    "execution_time_seconds": 6.07,
     "runner_version": "Enhanced Test Runner v2.0",
     "environment": {
       "python_version": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:16:10) [GCC 11.2.0]",
@@ -10,19 +10,37 @@
     }
   },
   "test_summary": {
-    "total_tests": 1,
-    "passed_tests": 1,
+    "total_tests": 4,
+    "passed_tests": 4,
     "failed_tests": 0,
     "success_rate": 100.0,
     "test_modules": [
-      "feature_engineer"
+      "evaluator",
+      "feature_engineer",
+      "model_trainer",
+      "data_processor"
     ]
   },
   "detailed_results": {
-    "feature_engineer": true
+    "evaluator": true,
+    "feature_engineer": true,
+    "model_trainer": true,
+    "data_processor": true
   },
   "module_breakdown": {
+    "evaluator": {
+      "passed": true,
+      "status": "PASS"
+    },
     "feature_engineer": {
+      "passed": true,
+      "status": "PASS"
+    },
+    "model_trainer": {
+      "passed": true,
+      "status": "PASS"
+    },
+    "data_processor": {
       "passed": true,
       "status": "PASS"
     }

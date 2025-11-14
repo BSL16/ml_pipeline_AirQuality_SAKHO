@@ -1,0 +1,14 @@
+artifact_uri: file:///home/prospy/data-science-toolkit/ml_pipeline/mlruns/0/7da66d38328e4de6a6494a22d194e711/artifacts
+end_time: 1763114242739
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 7da66d38328e4de6a6494a22d194e711
+run_name: linear_model
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1763114242731
+status: 3
+tags: []
+user_id: prospy

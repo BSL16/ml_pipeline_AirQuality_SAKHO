@@ -121,7 +121,7 @@ class DataProcessor:
             if len(train_cols_missing) > 0:
                 train_city = self.forward_back_fill(train_city, train_cols_missing, 
                                             group_col=CITY_COL, date_col=DATE_COL)
-                train_df.update(train_city)
+                train.update(train_city)
             
             # Process test data for this city
             test_city = test[test[CITY_COL] == city].copy()
@@ -129,7 +129,7 @@ class DataProcessor:
             if len(test_cols_missing) > 0:
                 test_city = self.forward_back_fill(test_city, test_cols_missing, 
                                             group_col=CITY_COL, date_col=DATE_COL)
-                test_df.update(test_city)        
+                test.update(test_city)        
                 
         
         # TODO Check remaining missing values

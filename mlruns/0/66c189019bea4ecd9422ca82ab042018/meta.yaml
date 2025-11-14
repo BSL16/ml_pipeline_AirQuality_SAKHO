@@ -1,0 +1,14 @@
+artifact_uri: file:///home/prospy/data-science-toolkit/ml_pipeline/mlruns/0/66c189019bea4ecd9422ca82ab042018/artifacts
+end_time: 1763113650437
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 66c189019bea4ecd9422ca82ab042018
+run_name: resilient-shoat-606
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1763113649718
+status: 3
+tags: []
+user_id: prospy

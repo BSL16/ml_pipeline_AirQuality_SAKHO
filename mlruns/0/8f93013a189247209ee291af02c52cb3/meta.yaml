@@ -1,0 +1,14 @@
+artifact_uri: file:///home/prospy/data-science-toolkit/ml_pipeline/mlruns/0/8f93013a189247209ee291af02c52cb3/artifacts
+end_time: 1763114241687
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 8f93013a189247209ee291af02c52cb3
+run_name: cross_validation
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1763114241664
+status: 3
+tags: []
+user_id: prospy

@@ -1,0 +1,14 @@
+artifact_uri: file:///home/prospy/data-science-toolkit/ml_pipeline/mlruns/0/6567c0b537ef4ac98933490ec4ae12dd/artifacts
+end_time: 1763114174332
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 6567c0b537ef4ac98933490ec4ae12dd
+run_name: lightgbm_model
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1763114174305
+status: 3
+tags: []
+user_id: prospy

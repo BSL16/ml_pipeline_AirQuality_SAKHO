@@ -1,0 +1,14 @@
+artifact_uri: file:///home/prospy/data-science-toolkit/ml_pipeline/mlruns/0/9842a5ac51d54993bb78cde3151933f6/artifacts
+end_time: 1763114244597
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 9842a5ac51d54993bb78cde3151933f6
+run_name: xgboost_model
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1763114242742
+status: 3
+tags: []
+user_id: prospy

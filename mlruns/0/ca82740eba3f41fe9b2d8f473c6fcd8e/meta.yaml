@@ -1,0 +1,14 @@
+artifact_uri: file:///home/prospy/data-science-toolkit/ml_pipeline/mlruns/0/ca82740eba3f41fe9b2d8f473c6fcd8e/artifacts
+end_time: 1763110759525
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: ca82740eba3f41fe9b2d8f473c6fcd8e
+run_name: bedecked-ray-5
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1763110758861
+status: 3
+tags: []
+user_id: prospy
