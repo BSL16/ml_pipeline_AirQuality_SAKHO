@@ -1,10 +1,10 @@
 {
-  "message": "{\"git_context\":{\"author_email\":\"yire.soro@imt-atlantique.net\",\"author_name\":\"yir\\u00e9 Asma SORO\",\"commit_hash\":\"764488b85d98bee306ec8f13f8a1a6b059d4eaec\"},\"test_summary\":{\"execution_time\":2.39,\"passed_tests\":0,\"success_rate\":0.0,\"total_tests\":4},\"timestamp\":\"2025-11-07T10:45:29.771569\",\"version\":\"1.0\"}",
-  "message_hash": "14MsfEpwLLPT1XoZYspTq6vB6BuILZp4LvAIkOiAEak=",
+  "message": "{\"git_context\":{\"author_email\":\"yire.soro@imt-atlantique.net\",\"author_name\":\"yir\\u00e9 Asma SORO\",\"commit_hash\":\"bc0e50d080ebba9b9f28d350026300200ec3d20d\"},\"test_summary\":{\"execution_time\":6.63,\"passed_tests\":1,\"success_rate\":100.0,\"total_tests\":1},\"timestamp\":\"2025-11-14T09:49:01.286948\",\"version\":\"1.0\"}",
+  "message_hash": "meQtqirD90Coo0JVYvQk8bV06dZ2bqsjjxje7N1hhTU=",
   "test_results": {
     "execution_metadata": {
-      "timestamp": "2025-11-07T10:45:29.760374",
-      "execution_time_seconds": 2.39,
+      "timestamp": "2025-11-14T09:49:01.276845",
+      "execution_time_seconds": 6.63,
       "runner_version": "Enhanced Test Runner v2.0",
       "environment": {
         "python_version": "3.12.11 (main, Sep 18 2025, 19:47:19) [Clang 20.1.4 ]",
@@ -13,47 +13,29 @@
       }
     },
     "test_summary": {
-      "total_tests": 4,
-      "passed_tests": 0,
-      "failed_tests": 4,
-      "success_rate": 0.0,
+      "total_tests": 1,
+      "passed_tests": 1,
+      "failed_tests": 0,
+      "success_rate": 100.0,
       "test_modules": [
-        "evaluator",
-        "data_processor",
-        "feature_engineer",
-        "model_trainer"
+        "data_processor"
       ]
     },
     "detailed_results": {
-      "evaluator": false,
-      "data_processor": false,
-      "feature_engineer": false,
-      "model_trainer": false
+      "data_processor": true
     },
     "module_breakdown": {
-      "evaluator": {
-        "passed": false,
-        "status": "FAIL"
-      },
       "data_processor": {
-        "passed": false,
-        "status": "FAIL"
-      },
-      "feature_engineer": {
-        "passed": false,
-        "status": "FAIL"
-      },
-      "model_trainer": {
-        "passed": false,
-        "status": "FAIL"
+        "passed": true,
+        "status": "PASS"
       }
     }
   },
   "git_info": {
-    "commit_hash": "764488b85d98bee306ec8f13f8a1a6b059d4eaec",
+    "commit_hash": "bc0e50d080ebba9b9f28d350026300200ec3d20d",
     "author_name": "yir\u00e9 Asma SORO",
     "author_email": "yire.soro@imt-atlantique.net"
   },
-  "timestamp": "2025-11-07T10:45:29.771569",
+  "timestamp": "2025-11-14T09:49:01.286948",
   "signature_placeholder": "INSTRUCTOR_SIGNATURE_REQUIRED"
 }
