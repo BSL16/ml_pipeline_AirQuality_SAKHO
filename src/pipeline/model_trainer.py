@@ -102,31 +102,37 @@ class ModelTrainer:
         logger = get_logger()
         logger.substep(f"Training {model_type.title()} Model")
 
-        # Chaque modèle = un run différent
-        with mlflow.start_run(run_name=f"{model_type}_model"):
-            
-            # Create model instance
-            model = self.create_model(model_type, **model_params)
+        # Create model instance
+        model = self.create_model(model_type, **model_params)
 
-            # Log parameters
-            mlflow.log_params(model_params)
-            mlflow.log_param("model_type", model_type)
+        # Log parameters if MLflow run is active (Workshop 4)
+        if mlflow.active_run():
+            mlflow.log_params({
+                'model_type': model_type,
+                'n_features': X.shape[1],
+                'n_samples': X.shape[0],
+                **model_params
+            })
 
-            # Train the model
-            model.fit(X, y)
+        # Train the model
+        model.fit(X, y)
 
-            # Store trained model
-            self.trained_models[model_type] = model
+        # Store trained model
+        self.trained_models[model_type] = model
 
-            # Score
-            train_score = model.score(X, y)
-            
-            with logger.indent():
-                logger.model_info(f"Training R² score: {train_score:.4f}")
+        # Calculate training score
+        train_score = model.score(X, y)
 
-            logger.success(f"{model_type.title()} model training completed")
+        # Log training score if MLflow run is active (Workshop 4)
+        if mlflow.active_run():
+            mlflow.log_metric("train_r2", train_score)
 
-            return model
+        with logger.indent():
+            logger.model_info(f"Training R² score: {train_score:.4f}")
+
+        logger.success(f"{model_type.title()} model training completed")
+
+        return model
 
     
     

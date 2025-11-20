@@ -1,0 +1,15 @@
+creation_timestamp: 1763678407370
+current_stage: None
+deployment_job_state: null
+description: null
+last_updated_timestamp: 1763678407370
+model_id: m-3f4e6d6298f040e495bb93841f9ecf8a
+name: AirQuality_linear_selectkbest
+run_id: e58ffe02cdb046d48311d0a350fc1671
+run_link: null
+source: models:/m-3f4e6d6298f040e495bb93841f9ecf8a
+status: READY
+status_message: null
+storage_location: file:///home/bamba/git/ml_pipeline_airq/ml_pipeline/mlruns/145992966942720674/models/m-3f4e6d6298f040e495bb93841f9ecf8a/artifacts
+user_id: null
+version: 1

@@ -1,0 +1,15 @@
+creation_timestamp: 1763679657717
+current_stage: None
+deployment_job_state: null
+description: null
+last_updated_timestamp: 1763679657717
+model_id: m-13e743c9e2254af996b6104bca5fc8cf
+name: AirQuality_xgboost_selectkbest
+run_id: 7d9c078ef62c4f4e91bb2b80d8498442
+run_link: null
+source: models:/m-13e743c9e2254af996b6104bca5fc8cf
+status: READY
+status_message: null
+storage_location: file:///home/bamba/git/ml_pipeline_airq/ml_pipeline/mlruns/145992966942720674/models/m-13e743c9e2254af996b6104bca5fc8cf/artifacts
+user_id: null
+version: 2

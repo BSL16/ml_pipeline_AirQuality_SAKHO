@@ -1,0 +1,6 @@
+artifact_location: file:///home/bamba/git/ml_pipeline_airq/ml_pipeline/mlruns/145992966942720674
+creation_time: 1763676432102
+experiment_id: '145992966942720674'
+last_update_time: 1763676432102
+lifecycle_stage: active
+name: air_quality_ml

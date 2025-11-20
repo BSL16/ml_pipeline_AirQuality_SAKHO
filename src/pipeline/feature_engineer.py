@@ -18,6 +18,7 @@ from utils.config import (
 from utils.logger import get_logger, LogLevel
 
 # TODO Import MLflow (Workshop 4)
+import mlflow
 
 class FeatureEngineer:
     """
@@ -310,9 +311,18 @@ class FeatureEngineer:
         X = train_df[feature_cols]
         y = train_df[TARGET_COL]
 
-        # TODO Add MLflow feature selection logging (Workshop 4)       
+        # TODO Add MLflow feature selection logging (Workshop 4) 
+        if mlflow.active_run():      
             # Log feature selection parameters
-        
+            n_features = n_features if n_features is not None else (
+                    N_FEATURES_SELECTKBEST if method == 'selectkbest' else N_FEATURES_RFE
+            )
+            mlflow.log_params({
+                'selection_method': method,
+                'total_features_before_selection': X.shape[1],
+                'n_features_selected': n_features ,
+                'target_column': TARGET_COL
+            })
         if method == 'selectkbest':
             return self.select_features_selectkbest(X, y, n_features)
         elif method == 'rfe':

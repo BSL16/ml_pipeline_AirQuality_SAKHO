@@ -1,0 +1,10 @@
+artifact_location: file:///home/bamba/git/ml_pipeline_airq/ml_pipeline/mlruns/145992966942720674/models/m-f955c0d7a01046558c45a8ae44ef2f6e/artifacts
+creation_timestamp: 1763679647162
+experiment_id: '145992966942720674'
+last_updated_timestamp: 1763679652268
+model_id: m-f955c0d7a01046558c45a8ae44ef2f6e
+model_type: null
+name: model
+source_run_id: 7d9c078ef62c4f4e91bb2b80d8498442
+status: 2
+status_message: null

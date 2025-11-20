@@ -1,0 +1,14 @@
+artifact_uri: file:///home/bamba/git/ml_pipeline_airq/ml_pipeline/mlruns/145992966942720674/342ec8a80ba24d01877df9df0ff84b75/artifacts
+end_time: 1763677181657
+entry_point_name: ''
+experiment_id: '145992966942720674'
+lifecycle_stage: active
+run_id: 342ec8a80ba24d01877df9df0ff84b75
+run_name: linear_selectkbest_15features
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1763677178031
+status: 3
+tags: []
+user_id: bamba

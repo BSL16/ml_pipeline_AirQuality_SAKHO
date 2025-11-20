@@ -1,0 +1,14 @@
+artifact_uri: file:///home/bamba/git/ml_pipeline_airq/ml_pipeline/mlruns/145992966942720674/80b99abd6383416abcbdd1d32d4172ad/artifacts
+end_time: 1763678697144
+entry_point_name: ''
+experiment_id: '145992966942720674'
+lifecycle_stage: active
+run_id: 80b99abd6383416abcbdd1d32d4172ad
+run_name: xgboost_selectkbest_15features_optimized
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1763678657867
+status: 3
+tags: []
+user_id: bamba
