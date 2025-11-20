@@ -1,0 +1,14 @@
+artifact_uri: file:///home/prospy/data-science-toolkit/ml_pipeline/mlruns/0/4389646bf01e4aff86a768c40d18a19f/artifacts
+end_time: 1763116581186
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 4389646bf01e4aff86a768c40d18a19f
+run_name: lightgbm_model
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1763116581093
+status: 3
+tags: []
+user_id: bamba

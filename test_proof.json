@@ -1,36 +1,33 @@
 {
-  "message": "{\"git_context\":{\"author_email\":\"mandelasourabie@gmail.com\",\"author_name\":\"Prosper-Adrien SOURABIE\",\"commit_hash\":\"c04709344725d4bb3c150c7e812e058f32dc8cbd\"},\"test_summary\":{\"execution_time\":6.07,\"passed_tests\":4,\"success_rate\":100.0,\"total_tests\":4},\"timestamp\":\"2025-11-14T10:57:25.892809\",\"version\":\"1.0\"}",
-  "message_hash": "kdKYAXrdWhKTsRtdnNj3t6l7Xc6TVqJkcA3qzI4z008=",
+  "message": "{\"git_context\":{\"author_email\":\"bambasakho16@gmail.com\",\"author_name\":\"Mouhamadou Bamba Sakho\",\"commit_hash\":\"4e59c5f517bce955622f450fe8c4b8c7c03fa4bc\"},\"test_summary\":{\"execution_time\":9.64,\"passed_tests\":4,\"success_rate\":100.0,\"total_tests\":4},\"timestamp\":\"2025-11-19T22:15:32.111864\",\"version\":\"1.0\"}",
+  "message_hash": "fp0Z0GAjxZvwnwMADlFK1/jnVsAd03DGQjO2ZgCVtkE=",
   "test_results": {
     "execution_metadata": {
-      "timestamp": "2025-11-14T10:57:25.890141",
-      "execution_time_seconds": 6.07,
-
+      "timestamp": "2025-11-19T22:15:32.104626",
+      "execution_time_seconds": 9.64,
       "runner_version": "Enhanced Test Runner v2.0",
       "environment": {
-        "python_version": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:16:10) [GCC 11.2.0]",
-        "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
-        "working_directory": "/home/prospy/data-science-toolkit/ml_pipeline"
+        "python_version": "3.11.13 (main, Oct  7 2025, 15:34:32) [Clang 20.1.4 ]",
+        "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+        "working_directory": "/home/bamba/git/ml_pipeline_airq/ml_pipeline"
       }
     },
     "test_summary": {
-
       "total_tests": 4,
       "passed_tests": 4,
       "failed_tests": 0,
       "success_rate": 100.0,
       "test_modules": [
         "evaluator",
-        "feature_engineer",
         "model_trainer",
-
+        "feature_engineer",
         "data_processor"
       ]
     },
     "detailed_results": {
       "evaluator": true,
-      "feature_engineer": true,
       "model_trainer": true,
+      "feature_engineer": true,
       "data_processor": true
     },
     "module_breakdown": {
@@ -38,11 +35,11 @@
         "passed": true,
         "status": "PASS"
       },
-      "feature_engineer": {
+      "model_trainer": {
         "passed": true,
         "status": "PASS"
       },
-      "model_trainer": {
+      "feature_engineer": {
         "passed": true,
         "status": "PASS"
       },
@@ -53,11 +50,10 @@
     }
   },
   "git_info": {
-    "commit_hash": "c04709344725d4bb3c150c7e812e058f32dc8cbd",
-    "author_name": "Prosper-Adrien SOURABIE",
-    "author_email": "mandelasourabie@gmail.com"
+    "commit_hash": "4e59c5f517bce955622f450fe8c4b8c7c03fa4bc",
+    "author_name": "Mouhamadou Bamba Sakho",
+    "author_email": "bambasakho16@gmail.com"
   },
-  "timestamp": "2025-11-14T10:57:25.892809",
-
+  "timestamp": "2025-11-19T22:15:32.111864",
   "signature_placeholder": "INSTRUCTOR_SIGNATURE_REQUIRED"
 }

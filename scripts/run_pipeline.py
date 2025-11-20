@@ -19,14 +19,16 @@ sys.path.insert(0, str(Path(__file__).parent.parent / 'src'))
 
 from pipeline import DataProcessor, FeatureEngineer, ModelTrainer
 from pipeline.evaluator import Evaluator
-from utils.config import MODEL_TYPES
+from utils.config import MODEL_TYPES, TARGET_COL, CITY_COL, DEFAULT_PARAM_GRIDS
 
 from utils.logger import get_logger, set_log_level, log_level_from_string, LogLevel
 from utils.utils import format_time_elapsed
 
-# TODO Import parameter grids for optimization (Workshop 3)
+# Import parameter grids for optimization (Workshop 3)
+from sklearn.model_selection import GridSearchCV
 
 # TODO Import MLflow (Workshop 4)
+import mlflow
 
 
 def run_pipeline(args):
@@ -109,24 +111,44 @@ def run_pipeline(args):
         evaluator = Evaluator()
 
         # TODO Create model for cross-validation
+        model = trainer.create_model(args.model)
 
         # TODO Prepare data X, y, and groups for cross-validation
+        X = train_features[selected_features]
+        y = train_features[TARGET_COL]
+        groups = train_features[CITY_COL]
 
         if not args.optimize:
             with logger.timer("Cross-validation"):
-                # TODO Standard cross-validation using Evaluator
-        # TODO Add hyperparameter optimization logic (Workshop 3)
-
+                # Standard cross-validation using Evaluator
+                cv_results = evaluator.cross_validate_model(model, X, y, groups)
+        else:
+            # Hyperparameter optimization logic (Workshop 3)
             # Get parameter grid for the model
-            # If no grid is defined, use default parameters
-            # If grid is defined, perform optimization        
+            param_grid = DEFAULT_PARAM_GRIDS.get(args.model, None)
+
+
+            if param_grid is not None:
                 # Perform hyperparameter optimization
+                logger.info(f"Optimizing hyperparameters for {args.model}...")
+                best_model, best_params, best_score = evaluator.hyperparameter_optimization_cv(
+                    model, param_grid, X, y, groups
+                )
 
-                    # Add MLflow hyperparameter optimization logging (Workshop 4)
+                # TODO Add MLflow hyperparameter optimization logging (Workshop 4)
 
-                    # Use optimized model for final evaluation
+                # Use optimized model for final evaluation
+                model = best_model
+                logger.success(f"Best parameters: {best_params}")
 
-                    # Quick evaluation to get full cv_results format
+                # Quick evaluation to get full cv_results format
+                with logger.timer("Cross-validation with optimized model"):
+                    cv_results = evaluator.cross_validate_model(model, X, y, groups)
+            else:
+                # If no grid is defined, use default parameters
+                logger.info(f"No parameter grid defined for {args.model}, using default parameters")
+                with logger.timer("Cross-validation"):
+                    cv_results = evaluator.cross_validate_model(model, X, y, groups)
 
         # Extract results for compatibility
         mean_rmse = cv_results['rmse_mean']
@@ -215,7 +237,16 @@ def run_pipeline(args):
             'selected_features': selected_features,
             'execution_time': execution_time
         }
+        
     # TODO End MLflow run (Workshop 4)
+
+    # Use except to catch exceptions and fix the problem with try block (by Bamba)
+    except Exception as e:
+        logger = get_logger()
+        logger.error(f"Pipeline failed: {str(e)}")
+        raise e
+    
+        
 
 
 def parse_arguments():

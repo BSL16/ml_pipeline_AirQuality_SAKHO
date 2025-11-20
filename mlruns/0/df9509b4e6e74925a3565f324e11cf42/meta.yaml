@@ -1,0 +1,14 @@
+artifact_uri: file:///home/prospy/data-science-toolkit/ml_pipeline/mlruns/0/df9509b4e6e74925a3565f324e11cf42/artifacts
+end_time: 1763573532928
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: df9509b4e6e74925a3565f324e11cf42
+run_name: xgboost_model
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1763573532923
+status: 4
+tags: []
+user_id: bamba

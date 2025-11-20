@@ -1,14 +1,12 @@
 {
   "execution_metadata": {
-
-    "timestamp": "2025-11-14T10:57:25.890141",
-    "execution_time_seconds": 6.07,
-
+    "timestamp": "2025-11-19T22:15:32.104626",
+    "execution_time_seconds": 9.64,
     "runner_version": "Enhanced Test Runner v2.0",
     "environment": {
-      "python_version": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:16:10) [GCC 11.2.0]",
-      "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
-      "working_directory": "/home/prospy/data-science-toolkit/ml_pipeline"
+      "python_version": "3.11.13 (main, Oct  7 2025, 15:34:32) [Clang 20.1.4 ]",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "working_directory": "/home/bamba/git/ml_pipeline_airq/ml_pipeline"
     }
   },
   "test_summary": {
@@ -18,15 +16,15 @@
     "success_rate": 100.0,
     "test_modules": [
       "evaluator",
-      "feature_engineer",
       "model_trainer",
+      "feature_engineer",
       "data_processor"
     ]
   },
   "detailed_results": {
     "evaluator": true,
-    "feature_engineer": true,
     "model_trainer": true,
+    "feature_engineer": true,
     "data_processor": true
   },
   "module_breakdown": {
@@ -34,15 +32,14 @@
       "passed": true,
       "status": "PASS"
     },
-    "feature_engineer": {
-      "passed": true,
-      "status": "PASS"
-    },
     "model_trainer": {
       "passed": true,
       "status": "PASS"
     },
-
+    "feature_engineer": {
+      "passed": true,
+      "status": "PASS"
+    },
     "data_processor": {
       "passed": true,
       "status": "PASS"

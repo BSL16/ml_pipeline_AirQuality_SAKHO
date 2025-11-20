@@ -311,10 +311,12 @@ class TestRunner:
             
             if status:
                 self.print_warning("Uncommitted changes detected:")
-                for line in status.split('\n')[:5]:  # Show max 5 files
+                status_lines = status.split('\n')
+                for line in status_lines[:5]:  # Show max 5 files
                     self.print_step(f"  {line}")
-                if len(status.split('\n')) > 5:
-                    self.print_step(f"  ... and {len(status.split('\n')) - 5} more files")
+                if len(status_lines) > 5:
+                    extra_files = len(status_lines) - 5
+                    self.print_step(f"  ... and {extra_files} more files")
                 
                 # Allow tests to run but warn about proof implications
                 self.print_step("Tests will run, but proof will reflect current commit state")

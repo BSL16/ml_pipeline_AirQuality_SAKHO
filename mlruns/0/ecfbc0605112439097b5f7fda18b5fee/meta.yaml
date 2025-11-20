@@ -1,0 +1,14 @@
+artifact_uri: file:///home/prospy/data-science-toolkit/ml_pipeline/mlruns/0/ecfbc0605112439097b5f7fda18b5fee/artifacts
+end_time: 1763571805448
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: ecfbc0605112439097b5f7fda18b5fee
+run_name: cross_validation
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1763571805430
+status: 3
+tags: []
+user_id: bamba

@@ -40,21 +40,61 @@ class ModelTrainer:
     
     def create_model(self, model_type, **params):
         """
-        Create a model instance of the specified type.
-        """
+    Create a model instance of the specified type.
+    
+    Factory method that instantiates different types of regression models
+    with appropriate default configurations and custom parameters.
+    
+    Parameters
+    ----------
+    model_type : str
+        Type of model ('linear', 'xgboost', 'lightgbm')
+    **params : dict
+        Model-specific parameters to override defaults
+        
+    Returns
+    -------
+    sklearn-compatible estimator
+        Initialized model instance ready for training
+        
+    Raises
+    ------
+    ValueError
+        If model_type is not supported
+    ImportError
+        If required libraries are not installed
+    """
+    
         model_type = model_type.lower()
-
-        if model_type not in MODEL_TYPES:
-            raise ValueError(f"Unknown model type: {model_type}. Available: {MODEL_TYPES}")
-
+            
         if model_type == 'linear':
-            model = LinearRegression(**params)
-
+            try:
+                model = LinearRegression(**params)
+            except ImportError:
+                raise ImportError("Scikit-learn is not installed. Please install it to use this model type.")
+            
         elif model_type == 'xgboost':
-            model = xgb.XGBRegressor(random_state=RANDOM_STATE, **params)
+            try:
+                # Default XGBoost params for regression with reproducibility.
+                xgb_params = {"objective": "reg:squarederror", "random_state": RANDOM_STATE}
+                # Allow passed params to override defaults
+                xgb_params.update(params)
+                model = xgb.XGBRegressor(**xgb_params)
+            except ImportError:
+                raise ImportError("XGBoost is not installed. Please install it to use this model type.")
 
         elif model_type == 'lightgbm':
-            model = lgb.LGBMRegressor(random_state=RANDOM_STATE, **params)
+            try:
+                # Default LightGBM params for regression and quieter output.
+                lgb_params = {"objective": "regression", "verbose": -1, "random_state": RANDOM_STATE}
+                # Allow passed params to override defaults
+                lgb_params.update(params)
+                model = lgb.LGBMRegressor(**lgb_params)
+            except ImportError:
+                raise ImportError("LightGBM is not installed. Please install it to use this model type.")
+            
+        else :
+            raise ValueError(f"Unknown model type: {model_type}. Available: {MODEL_TYPES}")   
 
         return model
 

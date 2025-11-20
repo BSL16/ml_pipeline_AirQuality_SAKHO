@@ -1,0 +1,14 @@
+artifact_uri: file:///home/prospy/data-science-toolkit/ml_pipeline/mlruns/0/af1bb3141adc4dceb4347f8925a3e5ea/artifacts
+end_time: 1763586928408
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: af1bb3141adc4dceb4347f8925a3e5ea
+run_name: linear_model
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1763586928396
+status: 3
+tags: []
+user_id: bamba
